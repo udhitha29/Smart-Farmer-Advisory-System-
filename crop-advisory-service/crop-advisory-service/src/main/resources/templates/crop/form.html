@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Get Crop Advisory</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" href="/crop/dashboard">🌾 Smart Farmer</a>
+    <div class="nav-links">
+        <a th:href="@{/crop/dashboard}">🏠 Dashboard</a>
+        <a th:href="@{/crop}">📋 All Advisories</a>
+        <a th:href="@{/crop/advisory}">🌱 Get Advisory</a>
+    </div>
+</nav>
+<div class="container">
+    <div class="page-header">
+        <h2>🌱 Generate Crop Advisory</h2>
+        <a th:href="@{/crop/dashboard}" class="btn btn-secondary">← Back</a>
+    </div>
+
+    <!-- Show fetched farmer details if available -->
+    <div th:if="${farmer != null}" class="alert alert-success">
+        ✅ Farmer details auto-fetched from Farmer Service!
+        Farmer: <strong th:text="${farmer.name}"></strong> |
+        Soil: <strong th:text="${farmer.soilType}"></strong> |
+        State: <strong th:text="${farmer.state}"></strong>
+    </div>
+
+    <div class="card">
+        <div class="card-title">📋 Enter Farm Details</div>
+        <form th:action="@{/crop/advisory}" method="post">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Farmer ID</label>
+                    <input type="number" name="farmerId" class="form-control"
+                           th:value="${farmerId}" placeholder="e.g. 1" required>
+                </div>
+                <div class="form-group">
+                    <label>Season</label>
+                    <select name="season" class="form-control" required>
+                        <option value="">-- Select Season --</option>
+                        <option value="KHARIF">Kharif (June - November)</option>
+                        <option value="RABI">Rabi (November - April)</option>
+                        <option value="ZAID">Zaid / Summer (March - June)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="background:#e8f5e9;padding:12px;border-radius:8px;margin-bottom:16px;">
+                <p style="color:#2e7d32;font-size:0.9rem;">
+                    ℹ️ Farmer details (Name, Soil Type, State, Irrigation)
+                    will be <strong>automatically fetched</strong> from
+                    Farmer User Service using Farmer ID.
+                    You only need to select the Season!
+                </p>
+            </div>
+
+            <button type="submit" class="btn btn-primary">🔍 Generate Advisory</button>
+        </form>
+    </div>
+
+    <div class="card" style="border-left-color:#1565c0;">
+        <div class="card-title" style="color:#1565c0;">⚙️ Service Communication</div>
+        <table class="table">
+            <thead><tr><th>Service</th><th>What it provides</th><th>Port</th></tr></thead>
+            <tbody>
+                <tr><td>farmer-user-service</td><td>Farmer Name, Soil Type, State, Irrigation</td><td>8081</td></tr>
+                <tr><td>weather-advisory-service</td><td>Season and State based weather advice</td><td>8084</td></tr>
+                <tr><td>crop-advisory-service</td><td>Generates final crop advisory</td><td>8082</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<footer>🌾 Smart Farmer System | crop-advisory-service : 8082</footer>
+</body>
+</html>

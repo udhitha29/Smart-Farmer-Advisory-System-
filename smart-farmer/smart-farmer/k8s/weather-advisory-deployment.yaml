@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: weather-advisory-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: weather-advisory-service
+  template:
+    metadata:
+      labels:
+        app: weather-advisory-service
+    spec:
+      containers:
+        - name: weather-advisory-service
+          image: weather-advisory-service:1.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8084

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>All Farmers</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" href="/farmers/dashboard">🌾 Smart Farmer</a>
+    <div class="nav-links">
+        <a th:href="@{/farmers/dashboard}">🏠 Dashboard</a>
+        <a th:href="@{/farmers}">👨‍🌾 Farmers</a>
+        <a th:href="@{/farmers/register}">➕ Register</a>
+    </div>
+</nav>
+<div class="container">
+    <div class="page-header">
+        <h2>👨‍🌾 All Registered Farmers</h2>
+        <a th:href="@{/farmers/register}" class="btn btn-primary">➕ Register New</a>
+    </div>
+    <div class="card">
+        <div th:if="${farmers.empty}" style="text-align:center;padding:30px;color:#888;">
+            No farmers registered yet.<br><br>
+            <a th:href="@{/farmers/register}" class="btn btn-primary">➕ Register First Farmer</a>
+        </div>
+        <table class="table" th:unless="${farmers.empty}">
+            <thead>
+                <tr>
+                    <th>#</th><th>Name</th><th>Phone</th><th>State / District</th>
+                    <th>Land</th><th>Soil</th><th>Irrigation</th><th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="f, s : ${farmers}">
+                    <td th:text="${s.index+1}"></td>
+                    <td><strong th:text="${f.name}"></strong></td>
+                    <td th:text="${f.phone}"></td>
+                    <td th:text="${f.state + ' / ' + f.district}"></td>
+                    <td th:text="${f.landSizeAcres + ' ac'}"></td>
+                    <td><span class="badge badge-green" th:text="${f.soilType}"></span></td>
+                    <td><span class="badge badge-blue" th:text="${f.irrigationType}"></span></td>
+                    <td style="display:flex;gap:6px;">
+                        <a th:href="@{/farmers/{id}(id=${f.id})}" class="btn btn-secondary" style="padding:5px 10px;font-size:0.8rem;">👁️</a>
+                        <a th:href="@{/farmers/{id}/edit(id=${f.id})}" class="btn btn-warning" style="padding:5px 10px;font-size:0.8rem;">✏️</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<footer>🌾 Smart Farmer System | farmer-user-service : 8081</footer>
+</body>
+</html>

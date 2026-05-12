@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: profit-analysis-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: profit-analysis-service
+  template:
+    metadata:
+      labels:
+        app: profit-analysis-service
+    spec:
+      containers:
+        - name: profit-analysis-service
+          image: profit-analysis-service:1.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8083
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:mariadb://host.docker.internal:3307/farmer_db?allowPublicKeyRetrieval=true&useSSL=false
+            - name: SPRING_DATASOURCE_USERNAME
+              value: root
+            - name: SPRING_DATASOURCE_PASSWORD
+              value: indu@2012
+            - name: CROP_SERVICE_URL
+              value: http://crop-advisory-service:8082

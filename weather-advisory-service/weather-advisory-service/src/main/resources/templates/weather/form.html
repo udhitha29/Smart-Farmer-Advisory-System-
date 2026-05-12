@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Check Weather</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" href="/weather/dashboard">🌾 Smart Farmer</a>
+    <div class="nav-links">
+        <a th:href="@{/weather/dashboard}">🏠 Dashboard</a>
+        <a th:href="@{/weather/check}">🌤️ Check Weather</a>
+    </div>
+</nav>
+<div class="container">
+    <div class="page-header">
+        <h2>🌤️ Check Weather Advisory</h2>
+        <a th:href="@{/weather/dashboard}" class="btn btn-secondary">← Back</a>
+    </div>
+
+    <div class="card">
+        <div class="card-title">📋 Select Season and State</div>
+        <form th:action="@{/weather/check}" method="post">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Season</label>
+                    <select name="season" class="form-control" required>
+                        <option value="">-- Select Season --</option>
+                        <option value="KHARIF">🌧️ Kharif (June - November)</option>
+                        <option value="RABI">❄️ Rabi (November - April)</option>
+                        <option value="ZAID">☀️ Zaid / Summer (March - June)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>State</label>
+                    <select name="state" class="form-control" required>
+                        <option value="">-- Select State --</option>
+                        <option value="Tamil Nadu">Tamil Nadu</option>
+                        <option value="Puducherry">Puducherry</option>
+                        <option value="Punjab">Punjab</option>
+                        <option value="Haryana">Haryana</option>
+                        <option value="Maharashtra">Maharashtra</option>
+                        <option value="Karnataka">Karnataka</option>
+                        <option value="Kerala">Kerala</option>
+                        <option value="Andhra Pradesh">Andhra Pradesh</option>
+                        <option value="Telangana">Telangana</option>
+                        <option value="Uttar Pradesh">Uttar Pradesh</option>
+                        <option value="Rajasthan">Rajasthan</option>
+                        <option value="Gujarat">Gujarat</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">🔍 Get Weather Advisory</button>
+        </form>
+    </div>
+
+    <!-- Info Box -->
+    <div class="card" style="border-left-color:#00695c;">
+        <div class="card-title" style="color:#00695c;">ℹ️ About Weather Advisory</div>
+        <p style="color:#555;line-height:1.7;">
+            This service provides <strong>season and state specific</strong> weather advice
+            for farmers. It is also called automatically by the
+            <strong>Crop Advisory Service</strong> when generating crop recommendations.
+        </p>
+    </div>
+</div>
+<footer>🌾 Smart Farmer System | weather-advisory-service : 8084</footer>
+</body>
+</html>

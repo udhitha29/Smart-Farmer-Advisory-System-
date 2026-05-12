@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crop-advisory-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: crop-advisory-service
+  template:
+    metadata:
+      labels:
+        app: crop-advisory-service
+    spec:
+      containers:
+        - name: crop-advisory-service
+          image: crop-advisory-service:1.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8082
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:mariadb://host.docker.internal:3307/farmer_db?allowPublicKeyRetrieval=true&useSSL=false
+            - name: SPRING_DATASOURCE_USERNAME
+              value: root
+            - name: SPRING_DATASOURCE_PASSWORD
+              value: indu@2012
+            - name: FARMER_SERVICE_URL
+              value: http://farmer-user-service:8081
+            - name: WEATHER_SERVICE_URL
+              value: http://weather-advisory-service:8084

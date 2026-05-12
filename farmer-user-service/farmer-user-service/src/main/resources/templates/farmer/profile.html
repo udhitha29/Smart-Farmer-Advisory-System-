@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Farmer Profile</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" href="/farmers/dashboard">🌾 Smart Farmer</a>
+    <div class="nav-links">
+        <a th:href="@{/farmers/dashboard}">🏠 Dashboard</a>
+        <a th:href="@{/farmers}">👨‍🌾 Farmers</a>
+    </div>
+</nav>
+<div class="container">
+    <div class="page-header">
+        <h2>👨‍🌾 Farmer Profile</h2>
+        <div style="display:flex;gap:10px;">
+            <a th:href="@{/farmers/{id}/edit(id=${farmer.id})}" class="btn btn-warning">✏️ Edit</a>
+            <a th:href="@{/farmers}" class="btn btn-secondary">← Back</a>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-title">📋 Personal Details</div>
+        <table class="table">
+            <tr><td style="width:200px;font-weight:600;color:#555;">Full Name</td><td th:text="${farmer.name}"></td></tr>
+            <tr><td style="font-weight:600;color:#555;">Phone</td><td th:text="${farmer.phone}"></td></tr>
+            <tr><td style="font-weight:600;color:#555;">Email</td><td th:text="${farmer.email != null ? farmer.email : 'Not provided'}"></td></tr>
+            <tr><td style="font-weight:600;color:#555;">Village</td><td th:text="${farmer.village != null ? farmer.village : '-'}"></td></tr>
+            <tr><td style="font-weight:600;color:#555;">District</td><td th:text="${farmer.district}"></td></tr>
+            <tr><td style="font-weight:600;color:#555;">State</td><td th:text="${farmer.state}"></td></tr>
+        </table>
+    </div>
+    <div class="card">
+        <div class="card-title">🌾 Farm Details</div>
+        <table class="table">
+            <tr><td style="width:200px;font-weight:600;color:#555;">Land Size</td><td><span th:text="${farmer.landSizeAcres}"></span> Acres</td></tr>
+            <tr><td style="font-weight:600;color:#555;">Soil Type</td><td><span class="badge badge-green" th:text="${farmer.soilType}"></span></td></tr>
+            <tr><td style="font-weight:600;color:#555;">Irrigation</td><td><span class="badge badge-blue" th:text="${farmer.irrigationType}"></span></td></tr>
+            <tr><td style="font-weight:600;color:#555;">Current Crop</td><td th:text="${farmer.currentCrop != null ? farmer.currentCrop : 'Not specified'}"></td></tr>
+        </table>
+    </div>
+    <div class="card" style="border-left-color:#c62828;">
+        <div class="card-title" style="color:#c62828;">⚠️ Danger Zone</div>
+        <form th:action="@{/farmers/{id}/delete(id=${farmer.id})}" method="post"
+              onsubmit="return confirm('Delete this farmer?');">
+            <button type="submit" class="btn btn-danger">🗑️ Delete Farmer</button>
+        </form>
+    </div>
+</div>
+<footer>🌾 Smart Farmer System | farmer-user-service : 8081</footer>
+</body>
+</html>

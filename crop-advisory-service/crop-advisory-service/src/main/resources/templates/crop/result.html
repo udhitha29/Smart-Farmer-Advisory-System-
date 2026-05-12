@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Crop Advisory Result</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" href="/crop/dashboard">🌾 Smart Farmer</a>
+    <div class="nav-links">
+        <a th:href="@{/crop/dashboard}">🏠 Dashboard</a>
+        <a th:href="@{/crop}">📋 All Advisories</a>
+        <a th:href="@{/crop/advisory}">🌱 New Advisory</a>
+    </div>
+</nav>
+<div class="container">
+    <div class="page-header">
+        <h2>📋 Crop Advisory Report</h2>
+        <div style="display:flex;gap:10px;">
+            <a th:href="@{/crop/advisory}" class="btn btn-primary">🌱 New Advisory</a>
+            <a th:href="@{/crop/dashboard}" class="btn btn-secondary">← Dashboard</a>
+        </div>
+    </div>
+
+    <!-- Farmer Info Banner -->
+    <div class="card" style="background:linear-gradient(135deg,#2e7d32,#388e3c);color:white;border:none;">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+            <div>
+                <div style="font-size:0.85rem;opacity:0.85;">👨‍🌾 Farmer</div>
+                <div style="font-size:1.1rem;font-weight:600;" th:text="${advisory.farmerName}"></div>
+            </div>
+            <div>
+                <div style="font-size:0.85rem;opacity:0.85;">🌍 State</div>
+                <div style="font-size:1.1rem;font-weight:600;" th:text="${advisory.state}"></div>
+            </div>
+            <div>
+                <div style="font-size:0.85rem;opacity:0.85;">🪨 Soil Type</div>
+                <div style="font-size:1.1rem;font-weight:600;" th:text="${advisory.soilType}"></div>
+            </div>
+            <div>
+                <div style="font-size:0.85rem;opacity:0.85;">🌦️ Season</div>
+                <div style="font-size:1.1rem;font-weight:600;" th:text="${advisory.season}"></div>
+            </div>
+            <div>
+                <div style="font-size:0.85rem;opacity:0.85;">📅 Date</div>
+                <div style="font-size:1.1rem;font-weight:600;" th:text="${advisory.advisoryDate}"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recommended Crop -->
+    <div class="result-highlight">
+        <div style="font-size:1rem;margin-bottom:6px;color:#555;">✅ Recommended Crop</div>
+        <div class="crop-name" th:text="${advisory.recommendedCrop}"></div>
+        <p style="color:#555;margin-top:6px;">Alternative: <strong th:text="${advisory.alternativeCrop}"></strong></p>
+    </div>
+
+    <!-- Fertilizer -->
+    <div class="card">
+        <div class="card-title">💊 Fertilizer Suggestion</div>
+        <div class="info-section">
+            <p th:text="${advisory.fertilizerSuggestion}"></p>
+        </div>
+    </div>
+
+    <!-- Pesticide -->
+    <div class="card">
+        <div class="card-title">🐛 Pest and Disease Management</div>
+        <div class="info-section">
+            <p th:text="${advisory.pesticideAdvice}"></p>
+        </div>
+    </div>
+
+    <!-- Weather -->
+    <div class="card">
+        <div class="card-title">🌤️ Weather and Seasonal Note</div>
+        <div class="info-section">
+            <p th:text="${advisory.weatherNote}"></p>
+        </div>
+    </div>
+
+    <!-- Govt Schemes -->
+    <div class="card" style="border-left-color:#7b1fa2;">
+        <div class="card-title" style="color:#7b1fa2;">🏛️ Government Schemes</div>
+        <div class="info-section">
+            <p th:text="${advisory.govtScheme}"></p>
+        </div>
+    </div>
+
+    <!-- Next Step -->
+    <div class="card" style="border-left-color:#1565c0;">
+        <div class="card-title" style="color:#1565c0;">💰 Next Step: Calculate Profit</div>
+        <p style="color:#555;margin-bottom:14px;">
+            Go to Profit Analysis Service to estimate your income from
+            <strong th:text="${advisory.recommendedCrop}"></strong>.
+        </p>
+        <a href="http://localhost:8083/profit/calculate" class="btn btn-primary">💰 Calculate Profit →</a>
+    </div>
+</div>
+<footer>🌾 Smart Farmer System | crop-advisory-service : 8082</footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Node
+node_modules/
+dist/
+build/
+
+# Environment
+.env
+
+# Eclipse
+.metadata/
+.settings/
+.project
+.classpath
+bin/
+target/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log

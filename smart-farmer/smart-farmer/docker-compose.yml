@@ -1,0 +1,73 @@
+services:
+
+  farmer-user-service:
+    build:
+      context: ../farmer-user-service
+      dockerfile: Dockerfile
+    container_name: farmer-user-service
+    image: farmer-user-service:1.0
+    restart: always
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mariadb://host.docker.internal:3307/farmer_db?allowPublicKeyRetrieval=true&useSSL=false
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: indu@2012
+    networks:
+      - farmer-net
+
+  weather-advisory-service:
+    build:
+      context: ../weather-advisory-service
+      dockerfile: Dockerfile
+    container_name: weather-advisory-service
+    image: weather-advisory-service:1.0
+    restart: always
+    ports:
+      - "8084:8084"
+    networks:
+      - farmer-net
+
+  crop-advisory-service:
+    build:
+      context: ../crop-advisory-service
+      dockerfile: Dockerfile
+    container_name: crop-advisory-service
+    image: crop-advisory-service:1.0
+    restart: always
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mariadb://host.docker.internal:3307/farmer_db?allowPublicKeyRetrieval=true&useSSL=false
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: indu@2012
+      FARMER_SERVICE_URL: http://farmer-user-service:8081
+      WEATHER_SERVICE_URL: http://weather-advisory-service:8084
+    depends_on:
+      - farmer-user-service
+      - weather-advisory-service
+    networks:
+      - farmer-net
+
+  profit-analysis-service:
+    build:
+      context: ../profit-analysis-service
+      dockerfile: Dockerfile
+    container_name: profit-analysis-service
+    image: profit-analysis-service:1.0
+    restart: always
+    ports:
+      - "8083:8083"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mariadb://host.docker.internal:3307/farmer_db?allowPublicKeyRetrieval=true&useSSL=false
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: indu@2012
+      CROP_SERVICE_URL: http://crop-advisory-service:8082
+    depends_on:
+      - crop-advisory-service
+    networks:
+      - farmer-net
+
+networks:
+  farmer-net:
+    driver: bridge

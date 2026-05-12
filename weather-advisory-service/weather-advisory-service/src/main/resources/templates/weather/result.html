@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather Advisory Result</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" href="/weather/dashboard">🌾 Smart Farmer</a>
+    <div class="nav-links">
+        <a th:href="@{/weather/dashboard}">🏠 Dashboard</a>
+        <a th:href="@{/weather/check}">🌤️ Check Weather</a>
+    </div>
+</nav>
+<div class="container">
+    <div class="page-header">
+        <h2>🌤️ Weather Advisory Report</h2>
+        <div style="display:flex;gap:10px;">
+            <a th:href="@{/weather/check}" class="btn btn-primary">🔍 Check Again</a>
+            <a th:href="@{/weather/dashboard}" class="btn btn-secondary">← Dashboard</a>
+        </div>
+    </div>
+
+    <!-- Banner -->
+    <div class="card" style="background:linear-gradient(135deg,#1565c0,#1976d2);color:white;border:none;">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+            <div>
+                <div style="font-size:0.85rem;opacity:0.85;">🌦️ Season</div>
+                <div style="font-size:1.1rem;font-weight:600;" th:text="${season}"></div>
+            </div>
+            <div>
+                <div style="font-size:0.85rem;opacity:0.85;">🗺️ State</div>
+                <div style="font-size:1.1rem;font-weight:600;" th:text="${state}"></div>
+            </div>
+            <div>
+                <div style="font-size:0.85rem;opacity:0.85;">🌡️ Temperature</div>
+                <div style="font-size:1.1rem;font-weight:600;" th:text="${temperature}"></div>
+            </div>
+            <div>
+                <div style="font-size:0.85rem;opacity:0.85;">💧 Humidity</div>
+                <div style="font-size:1.1rem;font-weight:600;" th:text="${humidity}"></div>
+            </div>
+            <div>
+                <div style="font-size:0.85rem;opacity:0.85;">🌧️ Rainfall</div>
+                <div style="font-size:1.1rem;font-weight:600;" th:text="${rainfall}"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Weather Note -->
+    <div class="weather-box">
+        <div class="big-text">🌤️ Weather Advisory</div>
+        <p style="color:#1565c0;line-height:1.8;font-size:0.95rem;" th:text="${weatherNote}"></p>
+    </div>
+
+    <!-- Farming Tip -->
+    <div class="card" style="border-left-color:#00695c;">
+        <div class="card-title" style="color:#00695c;">🌾 Farming Tip for This Season</div>
+        <p style="color:#555;line-height:1.7;" th:text="${farmingTip}"></p>
+    </div>
+
+    <!-- Weather Details Table -->
+    <div class="card">
+        <div class="card-title">📊 Weather Details</div>
+        <div class="info-row">
+            <span style="font-weight:600;color:#555;">🌡️ Temperature Range</span>
+            <span th:text="${temperature}"></span>
+        </div>
+        <div class="info-row">
+            <span style="font-weight:600;color:#555;">💧 Humidity</span>
+            <span th:text="${humidity}"></span>
+        </div>
+        <div class="info-row">
+            <span style="font-weight:600;color:#555;">🌧️ Expected Rainfall</span>
+            <span th:text="${rainfall}"></span>
+        </div>
+        <div class="info-row">
+            <span style="font-weight:600;color:#555;">🌦️ Season</span>
+            <span th:text="${season}"></span>
+        </div>
+        <div class="info-row">
+            <span style="font-weight:600;color:#555;">🗺️ State</span>
+            <span th:text="${state}"></span>
+        </div>
+    </div>
+
+    <!-- Next Step -->
+    <div class="card" style="border-left-color:#2e7d32;">
+        <div class="card-title" style="color:#2e7d32;">🌱 Next Step: Get Crop Advisory</div>
+        <p style="color:#555;margin-bottom:14px;">
+            Based on this weather data, get crop recommendations from the
+            <strong>Crop Advisory Service</strong>.
+        </p>
+        <a href="http://localhost:8082/crop/advisory" class="btn btn-primary">
+            🌱 Get Crop Advisory →
+        </a>
+    </div>
+</div>
+<footer>🌾 Smart Farmer System | weather-advisory-service : 8084</footer>
+</body>
+</html>

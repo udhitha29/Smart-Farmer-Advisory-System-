@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" href="/farmers/dashboard">🌾 Smart Farmer</a>
+    <div class="nav-links">
+        <a th:href="@{/farmers/dashboard}">🏠 Dashboard</a>
+        <a th:href="@{/farmers}">👨‍🌾 All Farmers</a>
+        <a th:href="@{/farmers/register}">➕ Register</a>
+    </div>
+</nav>
+<div class="container">
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div class="page-header">
+        <h2>🌾 Farmer Dashboard</h2>
+        <a th:href="@{/farmers/register}" class="btn btn-primary">➕ Register Farmer</a>
+    </div>
+    <div class="stat-grid">
+        <div class="stat-card">
+            <div class="stat-number" th:text="${totalFarmers}">0</div>
+            <div class="stat-label">👨‍🌾 Total Farmers</div>
+        </div>
+        <div class="stat-card" style="background:linear-gradient(135deg,#1565c0,#1976d2);">
+            <div class="stat-number">3</div>
+            <div class="stat-label">⚙️ Microservices</div>
+        </div>
+        <div class="stat-card" style="background:linear-gradient(135deg,#e65100,#ef6c00);">
+            <div class="stat-number">12</div>
+            <div class="stat-label">🌱 Crop Types</div>
+        </div>
+        <div class="stat-card" style="background:linear-gradient(135deg,#6a1b9a,#7b1fa2);">
+            <div class="stat-number">25+</div>
+            <div class="stat-label">🏛️ Govt Schemes</div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-title">👨‍🌾 Registered Farmers</div>
+        <div th:if="${farmers.empty}" style="text-align:center;padding:20px;color:#888;">
+            No farmers yet. <a th:href="@{/farmers/register}" style="color:#2e7d32;">Register one!</a>
+        </div>
+        <table class="table" th:unless="${farmers.empty}">
+            <thead>
+                <tr>
+                    <th>#</th><th>Name</th><th>Phone</th><th>District</th>
+                    <th>Land (Acres)</th><th>Soil</th><th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="f, s : ${farmers}">
+                    <td th:text="${s.index+1}"></td>
+                    <td th:text="${f.name}"></td>
+                    <td th:text="${f.phone}"></td>
+                    <td th:text="${f.district}"></td>
+                    <td th:text="${f.landSizeAcres}"></td>
+                    <td><span class="badge badge-green" th:text="${f.soilType}"></span></td>
+                    <td>
+                        <a th:href="@{/farmers/{id}(id=${f.id})}" class="btn btn-secondary" style="padding:5px 12px;font-size:0.82rem;">View</a>
+                        <a th:href="@{/farmers/{id}/edit(id=${f.id})}" class="btn btn-warning" style="padding:5px 12px;font-size:0.82rem;">Edit</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<footer>🌾 Smart Farmer System | farmer-user-service : 8081</footer>
+</body>
+</html>

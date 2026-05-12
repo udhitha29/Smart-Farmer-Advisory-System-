@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather Advisory Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" href="/weather/dashboard">🌾 Smart Farmer</a>
+    <div class="nav-links">
+        <a th:href="@{/weather/dashboard}">🏠 Dashboard</a>
+        <a th:href="@{/weather/check}">🌤️ Check Weather</a>
+    </div>
+</nav>
+<div class="container">
+    <div class="page-header">
+        <h2>🌤️ Weather Advisory Dashboard</h2>
+        <a th:href="@{/weather/check}" class="btn btn-primary">🌤️ Check Weather</a>
+    </div>
+
+    <div class="stat-grid">
+        <div class="stat-card">
+            <div class="stat-number">3</div>
+            <div class="stat-label">🌦️ Seasons Covered</div>
+        </div>
+        <div class="stat-card" style="background:linear-gradient(135deg,#00695c,#00897b);">
+            <div class="stat-number" th:text="${totalStates}">10</div>
+            <div class="stat-label">🗺️ States Covered</div>
+        </div>
+        <div class="stat-card" style="background:linear-gradient(135deg,#e65100,#ef6c00);">
+            <div class="stat-number">IMD</div>
+            <div class="stat-label">📡 Data Reference</div>
+        </div>
+        <div class="stat-card" style="background:linear-gradient(135deg,#6a1b9a,#8e24aa);">
+            <div class="stat-number">Live</div>
+            <div class="stat-label">⚡ Advisory Mode</div>
+        </div>
+    </div>
+
+    <!-- Season Info Cards -->
+    <div class="card">
+        <div class="card-title">🌦️ Season Overview</div>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Season</th>
+                    <th>Months</th>
+                    <th>Temperature</th>
+                    <th>Humidity</th>
+                    <th>Rainfall</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="badge badge-green">🌧️ Kharif</span></td>
+                    <td>June - November</td>
+                    <td>25°C - 35°C</td>
+                    <td>70% - 90%</td>
+                    <td>600mm - 1200mm</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-blue">❄️ Rabi</span></td>
+                    <td>November - April</td>
+                    <td>10°C - 25°C</td>
+                    <td>40% - 60%</td>
+                    <td>50mm - 200mm</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-orange">☀️ Zaid</span></td>
+                    <td>March - June</td>
+                    <td>30°C - 45°C</td>
+                    <td>20% - 40%</td>
+                    <td>10mm - 50mm</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Service Info -->
+    <div class="card">
+        <div class="card-title">⚙️ How This Service Works</div>
+        <table class="table">
+            <thead><tr><th>Called By</th><th>API Endpoint</th><th>Returns</th></tr></thead>
+            <tbody>
+                <tr>
+                    <td>crop-advisory-service</td>
+                    <td>/weather/api?season=KHARIF&state=Tamil Nadu</td>
+                    <td>Weather advice string</td>
+                </tr>
+                <tr>
+                    <td>User (Browser)</td>
+                    <td>/weather/check</td>
+                    <td>Full weather advisory page</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Navigate to other services -->
+    <div class="card">
+        <div class="card-title">🔗 Other Services</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="http://localhost:8081" class="btn btn-secondary">👨‍🌾 Farmer Service </a>
+            <a href="http://localhost:8082" class="btn btn-secondary">🌱 Crop Service </a>
+            <a href="http://localhost:8083" class="btn btn-secondary">💰 Profit Service </a>
+        </div>
+    </div>
+</div>
+<footer>🌾 Smart Farmer System | weather-advisory-service : 8084</footer>
+</body>
+</html>

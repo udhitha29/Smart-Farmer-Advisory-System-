@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Profit Analysis Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" href="/profit/dashboard">🌾 Smart Farmer</a>
+    <div class="nav-links">
+        <a th:href="@{/profit/dashboard}">🏠 Dashboard</a>
+        <a th:href="@{/profit}">📊 All Analyses</a>
+        <a th:href="@{/profit/calculate}">💰 Calculate</a>
+    </div>
+</nav>
+<div class="container">
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div class="page-header">
+        <h2>💰 Profit Analysis Dashboard</h2>
+        <a th:href="@{/profit/calculate}" class="btn btn-primary">➕ New Analysis</a>
+    </div>
+    <div class="stat-grid">
+        <div class="stat-card">
+            <div class="stat-number" th:text="${totalAnalyses}">0</div>
+            <div class="stat-label">📊 Total Analyses</div>
+        </div>
+        <div class="stat-card" style="background:linear-gradient(135deg,#1565c0,#1976d2);">
+            <div class="stat-number">12</div>
+            <div class="stat-label">🌾 Crops Tracked</div>
+        </div>
+        <div class="stat-card" style="background:linear-gradient(135deg,#e65100,#ef6c00);">
+            <div class="stat-number">MSP</div>
+            <div class="stat-label">📈 Price Reference</div>
+        </div>
+        <div class="stat-card" style="background:linear-gradient(135deg,#6a1b9a,#8e24aa);">
+            <div class="stat-number">Live</div>
+            <div class="stat-label">⚡ Real-time Calc</div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-title">📊 Recent Profit Analyses</div>
+        <div th:if="${analyses.empty}" style="text-align:center;padding:20px;color:#888;">
+            No analyses yet. <a th:href="@{/profit/calculate}" style="color:#2e7d32;">Calculate now!</a>
+        </div>
+        <table class="table" th:unless="${analyses.empty}">
+            <thead>
+                <tr>
+                    <th>#</th><th>Farmer</th><th>Crop</th><th>Land (Acres)</th>
+                    <th>Total Cost (Rs)</th><th>Net Profit (Rs)</th><th>Status</th><th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="a, s : ${analyses}">
+                    <td th:text="${s.index+1}"></td>
+                    <td th:text="${a.farmerName}"></td>
+                    <td><strong th:text="${a.cropName}"></strong></td>
+                    <td th:text="${a.landSizeAcres}"></td>
+                    <td th:text="${'Rs.' + a.totalCost}"></td>
+                    <td th:text="${'Rs.' + a.netProfit}"
+                        th:style="${a.netProfit >= 0} ? 'color:#2e7d32;font-weight:700' : 'color:#c62828;font-weight:700'"></td>
+                    <td>
+                        <span class="badge"
+                              th:classappend="${a.profitabilityStatus == 'PROFITABLE'} ? 'badge-green' : (${a.profitabilityStatus == 'LOSS'} ? 'badge-red' : 'badge-yellow')"
+                              th:text="${a.profitabilityStatus}"></span>
+                    </td>
+                    <td>
+                        <a th:href="@{/profit/result/{id}(id=${a.id})}" class="btn btn-secondary" style="padding:5px 12px;font-size:0.82rem;">View</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<footer>🌾 Smart Farmer System | profit-analysis-service : 8083</footer>
+</body>
+</html>
